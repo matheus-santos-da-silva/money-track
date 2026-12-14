@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Oxanium:wght@600&display=swap" rel="stylesheet">
+<script>if (location.search.includes("theme=dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+:root{--bg:#FFFFFF;--line2:#CBD3DB;--ink:#1B2632;--muted:#4A5D72;--subtle:#677A8E;--arrow:#677A8E;--bezel:#1B2632;--screen:#E8EEF4;--bar:#CBD3DB}
+[data-theme=dark]{--bg:#0D1117;--line2:#3D4752;--ink:#F0F3F6;--muted:#B6C1CC;--subtle:#8E9DAD;--arrow:#8E9DAD;--bezel:#4A5866}
+[data-theme=dark] img.inv{filter:invert(1)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);font-family:Onest,sans-serif;color:var(--ink)}
+.eb{position:absolute;font-family:Oxanium;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.t{position:absolute;width:104px;height:104px;border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.nm{position:absolute;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+</style></head><body>
+<div style="width:1200px;height:600px;position:relative;background:var(--bg)">
+<div style="position:absolute;left:330px;top:30px;width:770px;height:540px;border:1px dashed var(--line2);border-radius:4px"></div>
+<div class="eb" style="left:348px;top:42px">Docker Compose</div>
+<svg style="position:absolute;left:0;top:0" width="1200" height="600">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--arrow)"/></marker></defs>
+<g fill="none" style="stroke:var(--arrow)" stroke-width="1.8">
+<path d="M172 240 H420 V150 H526" marker-end="url(#a)"/>
+<path d="M172 262 H420 V430 H526" marker-end="url(#a)"/>
+<path d="M580 398 V354" marker-end="url(#a)"/>
+<path d="M580 248 V204" marker-end="url(#a)"/>
+<path d="M632 130 H946" marker-end="url(#a)"/>
+<path d="M632 470 H946" marker-end="url(#a)"/>
+<path d="M632 185 H840 V246" marker-end="url(#a)"/>
+<path d="M632 415 H840 V354" marker-end="url(#a)"/>
+<path d="M526 475 H294" marker-start="url(#a)" marker-end="url(#a)"/>
+</g></svg>
+<div style="position:absolute;left:101px;top:190px"><svg width="70" height="124" viewBox="0 0 70 124"><rect x="2" y="2" width="66" height="120" rx="12" fill="var(--bezel)"/><rect x="7" y="7" width="56" height="110" rx="8" fill="var(--screen)"/>
+<rect x="26" y="11" width="18" height="5" rx="2.5" fill="var(--bezel)"/><rect x="14" y="26" width="34" height="5" rx="1" fill="var(--bar)"/><rect x="14" y="36" width="42" height="4" rx="1" fill="var(--bar)"/><rect x="14" y="44" width="38" height="4" rx="1" fill="var(--bar)"/>
+<rect x="24" y="62" width="32" height="14" rx="3" fill="#2F8A5B" opacity=".9"/><rect x="14" y="82" width="30" height="12" rx="3" fill="var(--bar)"/><rect x="26" y="108" width="18" height="3" rx="1.5" fill="var(--bar)"/></svg></div>
+<div class="nm" style="left:36px;top:326px;width:200px;text-align:center"><div style="font-weight:700;font-size:17px">App Android</div><div style="font-size:13px;color:var(--muted);margin-top:2px">React Native</div></div>
+<div class="t" style="left:528px;top:98px;background:color-mix(in srgb,#E0234E 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/nestjs/E0234E" width="50" height="50" class=""></div>
+<div class="nm" style="left:460px;bottom:514px;width:240px;text-align:center"><div style="font-weight:700;font-size:17px">finance-service</div></div>
+<div class="t" style="left:528px;top:398px;background:color-mix(in srgb,#E0234E 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/nestjs/E0234E" width="50" height="50" class=""></div>
+<div class="nm" style="left:460px;top:514px;width:240px;text-align:center"><div style="font-weight:700;font-size:17px">users-service</div></div>
+<div class="t" style="left:528px;top:248px;background:color-mix(in srgb,#231F20 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/apachekafka/231F20" width="50" height="50" class="inv"></div>
+<div class="nm" style="left:646px;top:280px;text-align:left;width:260px"><div style="font-weight:700;font-size:17px">Kafka</div><div style="font-size:13px;color:var(--muted);margin-top:2px">eventos + DLQ</div></div>
+<div class="t" style="left:788px;top:248px;background:color-mix(in srgb,#F46800 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/grafana/F46800" width="50" height="50" class=""></div>
+<div class="nm" style="left:906px;top:280px;text-align:left;width:260px"><div style="font-weight:700;font-size:17px">Observabilidade</div><div style="font-size:13px;color:var(--muted);margin-top:2px">OTel · Prometheus<br>Tempo · Loki · Grafana</div></div>
+<div class="t" style="left:948px;top:98px;background:color-mix(in srgb,#4169E1 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/postgresql/4169E1" width="50" height="50" class=""></div>
+<div class="nm" style="left:880px;bottom:514px;width:240px;text-align:center"><div style="font-weight:700;font-size:17px">PostgreSQL finance</div></div>
+<div class="t" style="left:948px;top:398px;background:color-mix(in srgb,#4169E1 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/postgresql/4169E1" width="50" height="50" class=""></div>
+<div class="nm" style="left:880px;top:514px;width:240px;text-align:center"><div style="font-weight:700;font-size:17px">PostgreSQL users</div></div>
+<div class="t" style="left:188px;top:418px;background:color-mix(in srgb,#414141 12%,var(--bg))">
+<img src="https://cdn.simpleicons.org/googleplay/414141" width="50" height="50" class="inv"></div>
+<div class="nm" style="left:120px;top:534px;width:240px;text-align:center"><div style="font-weight:700;font-size:17px">Google Play</div><div style="font-size:13px;color:var(--muted);margin-top:2px">assinatura + webhook</div></div>
+</div></body></html>

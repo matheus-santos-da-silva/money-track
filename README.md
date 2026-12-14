@@ -10,6 +10,17 @@ App mobile de finanças pessoais: registre despesas e receitas (com parcelamento
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
+> Projeto de portfólio para estudar sistemas distribuídos: dois microsserviços NestJS que conversam por Kafka, com observabilidade completa. O app não está publicado; tudo abaixo roda localmente com Docker Compose.
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="280" alt="Demonstração do app: tela inicial, extrato, relatórios e cadastro de uma despesa de R$ 3.200,00 parcelada em 10x" />
+</p>
+<p align="center"><sub>Início, extrato, relatórios e uma despesa de R$ 3.200 parcelada em 10x, com o backend rodando localmente.</sub></p>
+
+<details>
+<summary><b>Mais telas</b></summary>
+<br>
+
 <p align="center">
   <img src="docs/assets/welcome.png" width="230" alt="Tela de boas-vindas com as opções de criar conta ou entrar" />
   <img src="docs/assets/login.png" width="230" alt="Tela de login com e-mail e senha" />
@@ -25,6 +36,7 @@ App mobile de finanças pessoais: registre despesas e receitas (com parcelamento
   <img src="docs/assets/new-entry-type.png" width="230" alt="Escolha entre registrar despesa ou receita" />
   <img src="docs/assets/new-expense.png" width="230" alt="Formulário de despesa parcelada em 10x com cálculo das parcelas" />
 </p>
+</details>
 
 ## Funcionalidades
 
@@ -39,19 +51,25 @@ App mobile de finanças pessoais: registre despesas e receitas (com parcelamento
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    App[App React Native] -->|REST /users| Users[users-service]
-    App -->|REST /finance| Finance[finance-service]
-    Users --> UsersDB[(Postgres users)]
-    Finance --> FinanceDB[(Postgres finance)]
-    Users -- "user-created / user-plan-updated / user-deleted" --> Kafka{{Kafka}}
-    Kafka --> Finance
-    Users -- valida assinatura --> Google[Google Play API]
-    Google -- Pub/Sub webhook --> Users
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hld-dark.png">
+    <img src="docs/assets/hld-light.png" width="720" alt="Arquitetura: o app Android chama o users-service e o finance-service (NestJS, cada um com seu PostgreSQL). O users-service publica eventos no Kafka, que o finance-service consome, e fala com a Google Play. Os dois serviços enviam telemetria para a stack de observabilidade (OpenTelemetry, Prometheus, Tempo, Loki e Grafana).">
+  </picture>
+</p>
 
-Dois microsserviços NestJS, cada um com seu PostgreSQL, sincronizados por eventos Kafka. O `users-service` é a fonte da verdade do usuário e do plano; o `finance-service` mantém uma cópia mínima do usuário para aplicar as regras de plano sem depender do outro serviço.
+Dois microsserviços NestJS, cada um com seu PostgreSQL, sincronizados por eventos Kafka (`user-created`, `user-plan-updated`, `user-deleted`). O `users-service` é a fonte da verdade do usuário e do plano; o `finance-service` mantém uma cópia mínima do usuário para aplicar as regras de plano sem depender do outro serviço. A assinatura é validada na Google Play API, e os cancelamentos chegam por webhook Pub/Sub.
+
+O diagrama é gerado por [`docs/assets/build-hld.mjs`](docs/assets/build-hld.mjs) (`node docs/assets/build-hld.mjs`).
+
+### Observabilidade
+
+Os dois serviços enviam logs, traces e métricas por OpenTelemetry para um Collector, que repassa ao Prometheus (métricas e SLOs), ao Tempo (traces) e ao Loki (logs). O Grafana já sobe com três dashboards (visão geral, Kafka e SLOs) e alertas.
+
+<p align="center">
+  <img src="docs/assets/grafana-overview.png" width="760" alt="Dashboard de visão geral no Grafana: requisições por segundo, porcentagem de erros 5xx, latência p95 por serviço e por rota, e respostas de erro por status, incluindo 429 do rate limit">
+</p>
+<p align="center"><sub>Dashboard de visão geral durante um teste de carga local. Os 429 são o rate limit funcionando.</sub></p>
 
 | Repositório | Papel |
 |---|---|
